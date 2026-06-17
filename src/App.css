@@ -1,0 +1,23 @@
+/* Canvas container styles */
+.canvas-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background: #111827;
+  overflow: auto;
+}
+
+.canvas-artboard {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #374151, 0 10px 40px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.canvas-artboard.tool-select {
+  cursor: default;
+}
+
+.canvas-artboard.tool-draw {
+  cursor: crosshair;
+}

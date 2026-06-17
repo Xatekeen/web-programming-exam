@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* ---- CSS custom properties (overridden dynamically by ThemeContext) ---- */
+:root {
+  --a-500: hsl(217, 72%, 48%);
+  --a-400: hsl(217, 72%, 57%);
+  --a-600: hsl(217, 68%, 40%);
+  --a-700: hsl(217, 64%, 32%);
+  --a-900: hsl(217, 56%, 14%);
+  --bg:       #111827;
+  --surface:  #1F2937;
+  --surface2: #374151;
+  --border:   #374151;
+  --text:     #F9FAFB;
+  --text-2:   #9CA3AF;
+  --canvas-bg:#1F2937;
+}
+
+/* ---- Reset ---- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+svg.main-canvas { display: block; user-select: none; }
+
+/* ---- Accent utility classes that read CSS vars ---- */
+.accent-text    { color: var(--a-400); }
+.accent-bg      { background: var(--a-500); }
+.accent-bg-hover:hover { background: var(--a-600); }
+.accent-border  { border-color: var(--a-500); }
+.surface-bg     { background: var(--surface); }
+.surface2-bg    { background: var(--surface2); }
+.border-theme   { border-color: var(--border); }
+.text-theme     { color: var(--text); }
+.text-muted     { color: var(--text-2); }
+
+/* ---- Custom scrollbar ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--a-500); }
+
+/* ---- Toast fade-in ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.toast-enter { animation: fadeInUp 0.2s ease; }
